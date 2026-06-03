@@ -1,0 +1,296 @@
+<section
+  class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-2 py-4 sm:px-4 lg:px-6"
+>
+  <a routerLink="/country/by-country" class="btn btn-ghost btn-sm w-fit">
+    Volver a la busqueda
+  </a>
+
+  <div class="hero overflow-hidden rounded-box bg-base-200">
+    <div
+      class="hero-content w-full flex-col gap-8 py-8 lg:flex-row lg:justify-between"
+    >
+      <div class="w-full max-w-2xl">
+        <div class="flex flex-wrap gap-2">
+          <span class="badge badge-primary badge-outline">{{
+            country().cca2
+          }}</span>
+          <span class="badge badge-secondary badge-outline">{{
+            country().cca3
+          }}</span>
+          @if (country().fifa) {
+            <span class="badge badge-accent badge-outline"
+              >FIFA {{ country().fifa }}</span
+            >
+          }
+        </div>
+
+        <div class="mt-4 flex items-center gap-3">
+          <span class="text-5xl leading-none">{{ country().flag }}</span>
+          <div>
+            <h1 class="text-4xl font-bold leading-tight sm:text-5xl">
+              {{ country().name }}
+            </h1>
+            <p class="mt-2 max-w-xl text-base text-base-content/70">
+              {{ country().officialName }}
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="badge badge-lg">{{ country().region }}</span>
+          <span class="badge badge-lg badge-neutral">{{
+            country().subregion
+          }}</span>
+          @for (continent of country().continents; track continent) {
+            <span class="badge badge-lg badge-info">{{ continent }}</span>
+          }
+        </div>
+      </div>
+
+      <figure class="w-full max-w-xl">
+        <img
+          [src]="country().flagSvg"
+          [alt]="country().flagAlt"
+          class="aspect-video w-full rounded-box border border-base-300 bg-base-100 object-cover shadow-2xl"
+        />
+      </figure>
+    </div>
+  </div>
+
+  <div
+    class="stats stats-vertical w-full bg-base-200 shadow lg:stats-horizontal"
+  >
+    <div class="stat">
+      <div class="stat-title">Poblacion</div>
+      <div class="stat-value text-2xl sm:text-3xl">
+        {{ country().population | number }}
+      </div>
+      <div class="stat-desc">habitantes registrados</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-title">Territorio</div>
+      <div class="stat-value text-2xl sm:text-3xl">
+        {{ country().area | number }}
+      </div>
+      <div class="stat-desc">km2 de superficie</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-title">Densidad</div>
+      <div class="stat-value text-2xl sm:text-3xl">
+        {{ populationDensity() | number }}
+      </div>
+      <div class="stat-desc">habitantes por km2</div>
+    </div>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-3">
+    <article class="card bg-base-200 shadow">
+      <div class="card-body">
+        <h2 class="card-title">Capital y territorio</h2>
+
+        <div class="overflow-x-auto">
+          <table class="table">
+            <tbody>
+              <tr>
+                <th>Capital</th>
+                <td>
+                  @if (country().capital.length) {
+                    {{ country().capital.join(", ") }}
+                  } @else {
+                    Sin capital registrada
+                  }
+                </td>
+              </tr>
+              <tr>
+                <th>Region</th>
+                <td>{{ country().region }}</td>
+              </tr>
+              <tr>
+                <th>Subregion</th>
+                <td>{{ country().subregion }}</td>
+              </tr>
+              <tr>
+                <th>Coordenadas</th>
+                <td>
+                  @if (country().latlng.length === 2) {
+                    {{ country().latlng[0] }}, {{ country().latlng[1] }}
+                  } @else {
+                    Sin dato
+                  }
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <article class="card bg-base-200 shadow">
+      <div class="card-body">
+        <h2 class="card-title">Cultura</h2>
+
+        <div>
+          <p class="text-sm font-semibold text-base-content/60">Idiomas</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            @for (language of country().languages; track language) {
+              <span class="badge badge-outline">{{ language }}</span>
+            } @empty {
+              <span class="text-sm text-base-content/60">Sin dato</span>
+            }
+          </div>
+        </div>
+
+        <div>
+          <p class="text-sm font-semibold text-base-content/60">Monedas</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            @for (currency of country().currencies; track currency) {
+              <span class="badge badge-secondary">{{ currency }}</span>
+            } @empty {
+              <span class="text-sm text-base-content/60">Sin dato</span>
+            }
+          </div>
+        </div>
+
+        <div>
+          <p class="text-sm font-semibold text-base-content/60">Semana</p>
+          <p class="mt-1">Inicia el {{ country().startOfWeek }}</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card bg-base-200 shadow">
+      <div class="card-body">
+        <h2 class="card-title">Estado y codigos</h2>
+
+        <div class="flex flex-wrap gap-2">
+          @if (country().independent) {
+            <span class="badge badge-success">Independiente</span>
+          } @else {
+            <span class="badge badge-warning">No independiente</span>
+          }
+
+          @if (country().unMember) {
+            <span class="badge badge-info">Miembro de la ONU</span>
+          } @else {
+            <span class="badge badge-ghost">Fuera de la ONU</span>
+          }
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="table">
+            <tbody>
+              <tr>
+                <th>Dominio</th>
+                <td>
+                  @if (country().tld.length) {
+                    {{ country().tld.join(", ") }}
+                  } @else {
+                    Sin dato
+                  }
+                </td>
+              </tr>
+              <tr>
+                <th>Conduccion</th>
+                <td>{{ country().carSide }}</td>
+              </tr>
+              <tr>
+                <th>Placas</th>
+                <td>
+                  @if (country().carSigns.length) {
+                    {{ country().carSigns.join(", ") }}
+                  } @else {
+                    Sin dato
+                  }
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
+    <article class="card bg-base-200 shadow">
+      <div class="card-body">
+        <h2 class="card-title">Zonas horarias y fronteras</h2>
+
+        <div>
+          <p class="text-sm font-semibold text-base-content/60">
+            Zonas horarias
+          </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            @for (timezone of country().timezones.slice(0, 6); track timezone) {
+              <span class="badge badge-outline">{{ timezone }}</span>
+            } @empty {
+              <span class="text-sm text-base-content/60">Sin dato</span>
+            }
+
+            @if (country().timezones.length > 6) {
+              <span class="badge badge-ghost">
+                +{{ country().timezones.length - 6 }} mas
+              </span>
+            }
+          </div>
+        </div>
+
+        <div>
+          <p class="text-sm font-semibold text-base-content/60">Fronteras</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            @for (border of country().borders; track border) {
+              <span class="badge badge-neutral">{{ border }}</span>
+            } @empty {
+              <span class="text-sm text-base-content/60">
+                No comparte frontera terrestre
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="card-actions mt-2">
+          @if (country().maps.googleMaps) {
+            <a
+              [href]="country().maps.googleMaps"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Ver en Google Maps
+            </a>
+          }
+
+          @if (country().maps.openStreetMaps) {
+            <a
+              [href]="country().maps.openStreetMaps"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              OpenStreetMap
+            </a>
+          }
+        </div>
+      </div>
+    </article>
+
+    <article class="card bg-base-200 shadow">
+      <div class="card-body items-center text-center">
+        <h2 class="card-title">Escudo</h2>
+
+        @if (coatOfArmsUrl()) {
+          <img
+            [src]="coatOfArmsUrl()"
+            [alt]="'Escudo de ' + country().name"
+            class="max-h-48 w-full max-w-48 object-contain"
+          />
+        } @else {
+          <div class="flex min-h-40 items-center text-base-content/60">
+            Sin escudo disponible
+          </div>
+        }
+      </div>
+    </article>
+  </div>
+</section>

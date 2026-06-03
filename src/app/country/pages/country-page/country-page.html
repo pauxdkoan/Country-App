@@ -1,0 +1,23 @@
+<!--  -->
+
+@if (countryResource.error()) {
+  <app-not-found />
+}
+
+<!--  -->
+
+@if (countryResource.isLoading()) {
+  <section class="flex min-h-96 items-center justify-center">
+    <div class="flex flex-col items-center gap-4 text-center">
+      <span class="loading loading-spinner loading-lg text-primary"></span>
+      <div>
+        <h1 class="text-2xl font-bold">Cargando pais</h1>
+        <p class="text-base-content/60">Preparando la informacion del detalle</p>
+      </div>
+    </div>
+  </section>
+}
+
+@if (countryResource.hasValue()) {
+  <country-information-page [country]="countryResource.value()" />
+}
